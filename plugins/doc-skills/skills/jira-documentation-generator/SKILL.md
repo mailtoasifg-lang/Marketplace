@@ -128,81 +128,221 @@ Rules:
 - If the Jira project does not permit the required subtask type, stop and ask the user how to proceed.
 - If creation of one subtask succeeds and the other fails, report the partial result accurately. Do not claim both were created.
 
-### Step 4 — Draft the Release Note
+### Step 4 — Classify the Jira change before drafting
 
-Use the following structure. Include only sections supported by Jira evidence; do not add empty headings.
+Classify the source issue using its summary, issue type, description, fields, comments, and readable attachments. Use one primary category:
+
+- **New Feature** — introduces a capability or workflow that was not previously available.
+- **Enhancement** — improves, extends, or changes an existing capability or workflow.
+- **Bug** — corrects behavior that does not work as specified or produces an incorrect result.
+
+Do not classify solely from the Jira issue type or title if the issue content contradicts it. If the category is ambiguous, ask the user or mark the category as requiring confirmation. Do not silently combine categories; if one issue contains distinct changes, document each only when the source clearly supports separating them.
+
+### Step 5 — Draft the Release Note
+
+Choose the matching category-specific structure below. The headings are templates: include a section only when the permitted Jira evidence supports it. Do not leave empty headings or fill gaps with assumptions. Include the Jira reference block in every release note.
+
+#### A. New Feature — Release Note structure
 
 ```markdown
-# [Concise change title]
+# [Feature name]
 
 ## Overview
-[One or two concise paragraphs describing the change and its purpose, based only on Jira evidence.]
+[What the new feature provides and the user need it addresses.]
+
+## What's New
+[Describe the new capability and its user-visible behavior.]
+
+## How It Helps
+[State documented user or workflow benefits only.]
+
+## Availability
+[Documented release, version, plan, role, or availability details, if stated.]
+
+## Prerequisites and Configuration
+[Documented setup, permissions, dependencies, or configuration required to use the feature.]
 
 ## Jira Reference
 - **Main issue:** [SOURCE-123]
 - **Documentation subtask:** [RELEASE-SUBTASK-KEY]
-- **Related subtasks:** [Relevant existing child keys, if applicable]
 - **Release / version:** [Only if explicitly stated]
-
-## Issue
-[Describe the previous problem or limitation. Include only documented facts.]
-
-## Description
-[Explain what changed. Focus on the behavior or capability relevant to the reader.]
-
-## Fix
-[Describe the implemented correction. Do not claim a fix unless the Jira evidence confirms it.]
-
-## Impact
-[Describe the confirmed impact on users, workflows, or functionality. If no impact is documented, state that.]
-
-## Additional Information
-[Include documented prerequisites, configuration, limitations, dependencies, or references, if applicable.]
 ```
 
-Release note guidance:
-
-- Use clear, concise, customer-facing language.
-- Explain the user-visible change rather than reproducing internal development notes.
-- Keep `Issue`, `Description`, and `Fix` distinct: problem, change, and correction.
-- Include `Impact` only when the source supports a meaningful impact statement.
-- Do not include internal-only details unless the Jira content explicitly calls for an internal release note.
-
-### Step 5 — Draft the User Guide
-
-Use the following structure. Include only sections supported by Jira evidence.
+#### B. Enhancement — Release Note structure
 
 ```markdown
-# [Task or feature title]
+# [Enhanced capability name]
 
 ## Overview
-[What the feature or task is for, based on Jira evidence.]
+[Summarize the existing capability and what has been improved.]
 
-## Before You Begin
-[Documented prerequisites, permissions, configuration, or dependencies. Do not invent any.]
+## What's Improved
+[Describe the changed or added behavior. Make the distinction from the previous behavior clear when documented.]
 
-## Procedure
-[Numbered steps in the correct sequence, but only where the Jira content provides enough information to establish the steps.]
+## User Impact
+[Explain the confirmed effect on users or workflows. Do not claim performance, usability, or productivity gains unless supported.]
 
-## Expected Result
-[The documented result after completing the procedure.]
+## Configuration or Action Required
+[State whether users must change settings or take action, but only when Jira explicitly establishes this.]
 
-## Notes and Limitations
-[Documented constraints, warnings, exceptions, or known limitations.]
+## Availability
+[Documented release or version details, if stated.]
 
-## Troubleshooting
-[Include only problems and resolutions documented in the permitted Jira content.]
-
-## Information Required
-[Include only when essential procedural details are missing or unclear.]
+## Jira Reference
+- **Main issue:** [SOURCE-123]
+- **Documentation subtask:** [RELEASE-SUBTASK-KEY]
+- **Release / version:** [Only if explicitly stated]
 ```
 
-User guide guidance:
+#### C. Bug — Release Note structure
+
+```markdown
+# [Corrected behavior / defect title]
+
+## Issue
+[Describe the incorrect behavior and the conditions under which it occurred.]
+
+## Fix
+[Describe the correction and the resulting behavior. State that it is fixed only when Jira evidence confirms the implemented fix.]
+
+## User Impact
+[Describe the documented impact before the fix and the confirmed outcome after the fix, if available.]
+
+## Workaround
+[Include only a workaround explicitly documented in the permitted Jira content.]
+
+## Availability
+[Documented release or version containing the fix, if stated.]
+
+## Jira Reference
+- **Main issue:** [SOURCE-123]
+- **Documentation subtask:** [RELEASE-SUBTASK-KEY]
+- **Release / version:** [Only if explicitly stated]
+```
+
+Release note rules for all categories:
+
+- Write concise, customer-facing content and focus on the user-visible change.
+- For a **New Feature**, explain what is newly available, what it enables, and any documented prerequisites.
+- For an **Enhancement**, explain what existing behavior changed and what users can now do differently.
+- For a **Bug**, explain the symptom and confirmed correction; do not imply a fix from issue status alone.
+- Do not use generic `Issue`, `Description`, and `Fix` headings for every category. Use the category-specific structures above.
+- Do not include internal implementation details unless the Jira content explicitly calls for an internal release note.
+
+### Step 6 — Draft the User Guide
+
+Choose the matching category-specific structure below. User guides explain how a user interacts with or responds to the documented change; they are not a rephrased release note. Include only steps and details supported by the permitted Jira content. If the Jira issue does not provide enough information for a valid procedure, do not invent one: include an `Information Required` section describing the missing details.
+
+#### A. New Feature — User Guide structure
+
+```markdown
+# [Feature name]
+
+## Overview
+[Purpose of the new feature and the task the user can complete with it.]
+
+## Before You Begin
+[Documented roles, permissions, prerequisites, dependencies, or setup.]
+
+## Access the Feature
+[Documented navigation or access steps. Do not invent menu names or paths.]
+
+## Use the Feature
+[Numbered, task-oriented steps for the supported user workflow. Include field names, choices, and actions only when explicitly documented.]
+
+## Expected Result
+[What the user should see or what should happen after the task, as documented.]
+
+## Tips and Limitations
+[Documented usage notes, constraints, or limitations.]
+
+## Troubleshooting
+[Documented problems and resolutions, if any.]
+
+## Information Required
+[Missing UI, workflow, permission, or validation details that prevent a complete guide. Include only when needed.]
+
+## Jira Reference
+- **Main issue:** [SOURCE-123]
+- **Documentation subtask:** [USER-GUIDE-SUBTASK-KEY]
+```
+
+#### B. Enhancement — User Guide structure
+
+```markdown
+# [Enhanced capability name]
+
+## Overview
+[Identify the existing capability and summarize what has changed.]
+
+## What Has Changed
+[Describe the updated behavior, options, fields, workflow, or interface elements supported by Jira evidence.]
+
+## Before You Begin
+[Documented permissions, prerequisites, configuration, or dependencies.]
+
+## Updated Procedure
+[Numbered steps showing how to use the enhanced behavior. Clearly distinguish new or changed steps from unchanged steps only where the source establishes that distinction.]
+
+## Expected Result
+[Describe the confirmed result of using the enhanced capability.]
+
+## Compatibility and Limitations
+[Documented existing behavior, compatibility considerations, constraints, or limitations.]
+
+## Troubleshooting
+[Documented problems and resolutions, if any.]
+
+## Information Required
+[Missing details needed to explain the changed workflow accurately. Include only when needed.]
+
+## Jira Reference
+- **Main issue:** [SOURCE-123]
+- **Documentation subtask:** [USER-GUIDE-SUBTASK-KEY]
+```
+
+#### C. Bug — User Guide structure
+
+```markdown
+# [Affected task or feature]
+
+## Overview
+[Briefly identify the affected task or feature and the corrected behavior.]
+
+## Issue
+[Explain the user-visible symptom and documented conditions that caused or exposed it.]
+
+## Corrected Behavior
+[Explain what now happens after the confirmed fix.]
+
+## User Action
+[Provide steps users must take, if any, to use the corrected behavior or recover. If no user action is required and Jira confirms this, state that.]
+
+## Workaround
+[Include only a workaround explicitly documented in the permitted Jira content.]
+
+## Troubleshooting
+[Documented checks or resolutions relevant to the defect, if any.]
+
+## Limitations
+[Documented residual limitations or conditions where the issue may still occur.]
+
+## Information Required
+[Missing reproduction, recovery, UI, or validation details that prevent a complete guide. Include only when needed.]
+
+## Jira Reference
+- **Main issue:** [SOURCE-123]
+- **Documentation subtask:** [USER-GUIDE-SUBTASK-KEY]
+```
+
+User guide rules for all categories:
 
 - Write for the documented user role and audience when Jira identifies them.
-- Use imperative, action-oriented steps.
-- Do not invent menu names, button labels, screen names, field values, URLs, permissions, or navigation paths.
-- If Jira does not provide enough detail for a safe, complete procedure, do not fabricate steps. Create only the supported sections and list missing details under `Information Required`.
+- Use imperative, action-oriented steps for procedures.
+- Do not invent menu names, button labels, screen names, field values, URLs, permissions, navigation paths, or expected results.
+- For a **New Feature**, document how to access and complete the new task, but only when the source contains enough procedural detail.
+- For an **Enhancement**, focus on the changed workflow or behavior; do not rewrite unrelated existing functionality.
+- For a **Bug**, explain the corrected behavior and any documented user action or workaround. Do not present developer debugging steps as end-user instructions.
 - Do not turn developer implementation notes into user instructions unless the Jira content explicitly establishes the user action.
 
 ### Step 6 — Validate both documents
