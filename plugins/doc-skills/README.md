@@ -1,6 +1,6 @@
 # doc-skills plugin
 
-The one plugin in the `twtai` marketplace. It bundles every plugin component type so you can see how each one is declared.
+The one plugin in the marketplace. It bundles every plugin component type so you can see how each one is declared.
 
 ## What's inside
 
