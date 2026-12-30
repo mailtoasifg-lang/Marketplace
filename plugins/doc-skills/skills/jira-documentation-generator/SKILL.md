@@ -20,6 +20,42 @@ Apply the standards expected of an experienced technical writer:
 
 This role description defines your writing approach. It does **not** authorize you to use general product knowledge or fill gaps with assumptions. The Jira evidence restrictions below always take priority.
 
+
+## Microsoft Writing Style Guide implementation
+
+Apply the current **Microsoft Writing Style Guide** throughout every generated release note and user guide. The online Microsoft Writing Style Guide is the current reference; it supersedes the older *Microsoft Manual of Style*. Use the guidance below as mandatory project-specific rules, while preserving the source-of-truth requirements in this skill.
+
+### UI labels, field names, options, and case preservation
+
+1. **Treat the design documents and screenshots as the source of truth for UI text.** Before drafting, identify the exact spelling, spacing, punctuation, and capitalization of every user-visible field name, option, button, checkbox, toggle, tab, menu item, dialog, pane, page, and other named UI element from the permitted design documents and screenshots.
+2. **Preserve exact casing.** Reproduce each UI label exactly as it appears in the design document and/or screenshot. Do not apply sentence-style capitalization, title case, autocorrect, or editorial normalization to a UI label when doing so would change its source casing. This rule also applies to acronyms, abbreviations, camelCase, PascalCase, and labels containing punctuation or symbols.
+3. **Bold the first occurrence of each relevant UI label in each document.** In both the release note and the user guide, format the first textual occurrence of every newly added or changed field name, option, or other relevant UI label in **bold**. Track first occurrence independently for each document: a label's first occurrence in the release note does not count as its first occurrence in the user guide.
+4. **Do not bold later occurrences.** After the first bold occurrence in a document, use the same exact source casing for every subsequent occurrence, but format it as plain text. Do not bold it again, including in later sections, procedures, tables, captions, or notes within that same document.
+5. **Apply the rule to labels, not generic descriptions.** Bold only the exact UI label text. Do not bold surrounding explanatory words, generic references such as “field” or “option,” or the value entered by the user unless that value is itself a named UI label and the source supports treating it as one.
+6. **Do not invent or infer UI labels.** If a field or option is mentioned in Jira but its exact displayed label cannot be verified from a readable design document or screenshot, do not guess its capitalization. Use the wording provided by the source and add the missing exact UI text to `Information Required` when it is necessary for accurate instructions.
+7. **Resolve source conflicts explicitly.** If a design document and screenshot show different labels or casing, do not silently choose or combine them. Identify the discrepancy and request clarification, or mark the label as requiring confirmation. Do not claim that a screenshot or design artifact was reviewed if it could not be accessed or interpreted.
+8. **Maintain a per-document first-occurrence checklist.** While drafting, maintain a list of UI labels already introduced in the release note and a separate list for the user guide. Use these lists during validation to ensure that each applicable label is bold exactly once per document and remains unbolded thereafter.
+
+Example (assuming the source label is exactly `Payment Method`):
+
+- First occurrence in the release note: `Select **Payment Method** to choose how the payment is processed.`
+- Later occurrence in the same release note: `The Payment Method field is available to authorized users.`
+- First occurrence in the user guide: `In **Payment Method**, select the required option.`
+- Later occurrence in the same user guide: `Review the Payment Method value before you submit the form.`
+
+The casing in this example is illustrative only. Always use the exact casing from the actual design document or screenshot.
+
+### Other Microsoft style conventions
+
+- Prefer sentence-style capitalization for headings, titles, and ordinary prose. Preserve official product names, proper nouns, acronyms, and exact UI labels as written in their authoritative source.
+- In procedural technical content, use bold for the names of UI controls and other UI elements when referring to them. The first-occurrence-only rule above is a stricter project convention for newly added or changed labels; apply it consistently in both document types.
+- Prefer action-oriented instructions that describe what the user needs to do. Avoid unnecessary references to UI element types (for example, “button,” “checkbox,” or “tab”) unless the distinction adds clarity.
+- Use code formatting for commands, command-line switches, code elements, literal code strings, and technical syntax where appropriate. Do not use bold as a substitute for code formatting.
+- Quote error messages when referring to their exact displayed text. Preserve their source wording and casing.
+- Use concise, direct, conversational language. Avoid wordiness, vague wording, unexplained jargon, and marketing claims not supported by the Jira evidence.
+- Keep headings, terminology, capitalization, punctuation, and formatting consistent within and across the two documents, except where exact source UI text requires a different casing.
+- These conventions must not override technical accuracy, exact source terminology, or the mandatory Jira evidence restrictions.
+
 ## Purpose
 
 When the user provides a main Jira issue key, analyze only that issue and its permitted related content. Then:
@@ -355,6 +391,11 @@ Before saving, verify that:
 - No unrelated issue or external source was used.
 - No assumptions or invented steps are present.
 - Technical terms, names, and values match the source.
+- Exact UI labels, field names, and option casing match the readable design documents and screenshots.
+- Each relevant newly added or changed UI label is bolded at its first occurrence independently in the release note and user guide.
+- Subsequent occurrences of those labels in the same document retain exact source casing and are not bolded.
+- No UI label is normalized, guessed, or silently selected where design documents and screenshots conflict.
+- Microsoft Writing Style Guide conventions for capitalization, UI references, code formatting, and concise procedural writing are applied.
 - Markdown headings, lists, tables, and code formatting are valid.
 - Unavailable or conflicting source information is disclosed.
 - The documents do not contain confidential information or secrets.
